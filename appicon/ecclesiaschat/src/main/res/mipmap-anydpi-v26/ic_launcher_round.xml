@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background_ecclesiaschat" />
+    <foreground>
+        <inset
+            android:drawable="@mipmap/ic_launcher_foreground_ecclesiaschat"
+            android:insetBottom="28dp"
+            android:insetLeft="28dp"
+            android:insetRight="28dp"
+            android:insetTop="28dp">
+        </inset>
+    </foreground>
+    <monochrome>
+        <inset
+            android:drawable="@mipmap/ic_launcher_foreground_ecclesiaschat"
+            android:insetBottom="28dp"
+            android:insetLeft="28dp"
+            android:insetRight="28dp"
+            android:insetTop="28dp">
+        </inset>
+    </monochrome>
+</adaptive-icon>
