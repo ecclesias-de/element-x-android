@@ -6,7 +6,7 @@ build/mw-image-build-env: .metaways/images/build-env/Dockerfile
 .PHONY: assemble cli
 
 assemble: build/mw-image-build-env
-	docker run -it -v $$(pwd):/app -v ~/.gradle:/home/ubuntu/.gradle --user $$(id -u) --workdir /app $$(cat build/mw-image-build-env) bash -c "./gradlew :app:assembleGplayDebug"
+	docker run -it -v $$(pwd):/app -v ~/.gradle-docker:/home/ubuntu/.gradle --user $$(id -u) --workdir /app $$(cat build/mw-image-build-env) bash -c "./gradlew :app:assembleGplayDebug"
 
 cli: build/mw-image-build-env
-	docker run -it -v $$(pwd):/app -v ~/.gradle:/home/ubuntu/.gradle --user $$(id -u) --workdir /app $$(cat build/mw-image-build-env) bash
+	docker run -it -v $$(pwd):/app -v ~/.gradle-docker:/home/ubuntu/.gradle --user $$(id -u) --workdir /app $$(cat build/mw-image-build-env) bash
