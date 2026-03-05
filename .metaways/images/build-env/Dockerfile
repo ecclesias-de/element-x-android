@@ -16,3 +16,10 @@ RUN mkdir -p $ANDROID_HOME \
  && rm commandlinetools-linux-${CMDTOOLS_VERSION}.zip \
  && echo y | ${ANDROID_HOME}/cmdline-tools/bin/sdkmanager --sdk_root=${ANDROID_HOME} --install "cmdline-tools;latest" \
  && printf 'y\ny\ny\ny\ny\ny\ny\ny\n\yn\yn\yn' | ${ANDROID_HOME}/cmdline-tools/bin/sdkmanager --sdk_root=${ANDROID_HOME} --licenses
+
+ENV BUILD_TOOLS_VERSION=34.0.0
+RUN echo y | ${ANDROID_HOME}/cmdline-tools/bin/sdkmanager --sdk_root=${ANDROID_HOME} --install "build-tools;${BUILD_TOOLS_VERSION}"
+
+RUN chown -R 1000:1000 /opt/android-sdk
+RUN wget https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar -O /usr/local/lib/bundletool.jar \
+ && echo "alias bundletool='java -jar /usr/local/lib/bundletool.jar'" >> /home/ubuntu/.bashrc
