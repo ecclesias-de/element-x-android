@@ -47,6 +47,12 @@ private const val versionMonth = 3
  */
 private const val versionReleaseNumber = 0
 
+private const val ecclesiasPatchVersion = 0
+
+private const val ecclesiasReleaseCandidateVersion = 0
+
+private const val tag = ""
+
 object Versions {
     /**
      * Base version code that will be set in the Android Manifest.
@@ -54,8 +60,8 @@ object Versions {
      * AAB will have a ABI code of 0.
      * See comment above for the calculation method.
      */
-    const val VERSION_CODE = (2000 + versionYear) * 10_000 + versionMonth * 100 + versionReleaseNumber
-    val VERSION_NAME = "$versionYear.${versionMonth.toString().padStart(2, '0')}.$versionReleaseNumber"
+    const val VERSION_CODE = (2000 + versionYear) * 10_000 * 10_000 + versionMonth * 100 * 10_000 + versionReleaseNumber * 10_000 + ecclesiasPatchVersion * 100 + ecclesiasReleaseCandidateVersion
+    const val VERSION_NAME = tag
 
     /**
      * Compile SDK version. Must be updated when a new Android version is released.
@@ -103,6 +109,8 @@ object Versions {
     init {
         require(versionMonth in 1..12) { "versionMonth must be in [1,12]" }
         require(versionReleaseNumber in 0..99) { "versionReleaseNumber must be in [0,99]" }
+        require(ecclesiasPatchVersion in 0..99) { "ecclesiasPatchVersion must be in [0,99]" }
+        require(ecclesiasReleaseCandidateVersion in 0..99) { "ecclesiasReleaseCandidateVersion must be in [0,99]" }
         require(BUILD_TOOLS_VERSION.startsWith(COMPILE_SDK.toString())) { "When updating COMPILE_SDK, please also update BUILD_TOOLS_VERSION" }
     }
 }
