@@ -37,10 +37,14 @@ class LoginPasswordPresenter(
             mutableStateOf(AsyncData.Uninitialized)
         }
 
-        val formState = rememberSaveable {
-            mutableStateOf(LoginFormState.Default)
-        }
         val accountProvider by accountProviderDataSource.flow.collectAsState()
+
+        val formState = rememberSaveable {
+            mutableStateOf(LoginFormState(
+                login = if (accountProvider.defaultLogin != null) accountProvider.defaultLogin!! else LoginFormState.Default.password,
+                password = LoginFormState.Default.password
+            ))
+        }
 
         fun handleEvent(event: LoginPasswordEvents) {
             when (event) {

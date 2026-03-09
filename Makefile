@@ -5,6 +5,9 @@ build/mw-image-build-env: .metaways/images/build-env/Dockerfile
 
 .PHONY: assemble build cli sign test
 
+testModified: build/mw-image-build-env
+	docker run -it -v $$(pwd):/app -v ~/.gradle-docker:/home/ubuntu/.gradle --user $$(id -u) --workdir /app $$(cat build/mw-image-build-env) bash -c "./gradlew :features:login:impl:testDebugUnitTest"
+
 test: build/mw-image-build-env
 	docker run -it -v $$(pwd):/app -v ~/.gradle-docker:/home/ubuntu/.gradle --user $$(id -u) --workdir /app $$(cat build/mw-image-build-env) bash -c "./gradlew testDebugUnitTest"
 

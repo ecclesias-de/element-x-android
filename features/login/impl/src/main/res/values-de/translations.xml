@@ -97,4 +97,11 @@ Versuche, dich manuell anzumelden, oder scanne den QR-Code mit einem anderen Ger
   <string name="screen_server_confirmation_title_login">"Du bist dabei, dich bei %1$s anzumelden"</string>
   <string name="screen_server_confirmation_title_picker_mode">"Kontoanbieter auswählen"</string>
   <string name="screen_server_confirmation_title_register">"Du bist dabei, auf %1$s ein Konto zu erstellen"</string>
+  <string name="common_email">E-Mail</string>
+  <string name="screen_email_select_account_provider_exception_unknown">Matrix-Server konnte anhand der E-Mail nicht ermittelt werden.</string>
+  <string name="screen_email_select_account_provider_exception_email_invalid">Matrix-Server konnte anhand der E-Mail nicht ermittelt werden: E-Mail nicht gültig</string>
+  <string name="screen_email_select_account_provider_exception_request_failed">Matrix-Server konnte anhand der E-Mail nicht ermittelt werden: Es ist kein Matrix-Server für die E-Mail konfiguriert. (Request failed).</string>
+  <string name="screen_email_select_account_provider_exception_request_not_successful">Matrix-Server konnte anhand der E-Mail nicht ermittelt werden: Es ist kein Matrix-Server für die E-Mail konfiguriert. (Request not successful)</string>
+  <string name="screen_email_select_account_provider_exception_decoding_well_known_failed">Matrix-Server konnte anhand der E-Mail nicht ermittelt werden: Es ist kein Matrix-Server für die E-Mail konfiguriert.  (Decoding well-known failed)</string>
+  <string name="screen_email_select_account_provider_exception_base_url_not_configured">Matrix-Server konnte anhand der E-Mail nicht ermittelt werden: Es ist kein Matrix-Server für die E-Mail konfiguriert.  (BaseUrl not configured)</string>
 </resources>

@@ -74,6 +74,9 @@ dependencies {
     implementation(libs.androidx.browser)
     implementation(libs.androidx.webkit)
     implementation(libs.serialization.json)
+    implementation(platform(libs.network.okhttp.bom))
+    implementation(libs.network.okhttp)
+    implementation(libs.network.okhttp.logging)
     api(projects.features.login.api)
 
     testCommonDependencies(libs, true)

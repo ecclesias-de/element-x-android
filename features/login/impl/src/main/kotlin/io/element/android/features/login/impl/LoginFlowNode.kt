@@ -35,6 +35,7 @@ import io.element.android.features.login.impl.screens.changeaccountprovider.Chan
 import io.element.android.features.login.impl.screens.chooseaccountprovider.ChooseAccountProviderNode
 import io.element.android.features.login.impl.screens.confirmaccountprovider.ConfirmAccountProviderNode
 import io.element.android.features.login.impl.screens.createaccount.CreateAccountNode
+import io.element.android.features.login.impl.screens.emailselectlaccountprovider.EmailSelectAccountProviderNode
 import io.element.android.features.login.impl.screens.loginpassword.LoginPasswordNode
 import io.element.android.features.login.impl.screens.onboarding.OnBoardingNode
 import io.element.android.features.login.impl.screens.searchaccountprovider.SearchAccountProviderNode
@@ -65,7 +66,7 @@ class LoginFlowNode(
     private val appCoroutineScope: CoroutineScope,
 ) : BaseFlowNode<LoginFlowNode.NavTarget>(
     backstack = BackStack(
-        initialElement = NavTarget.OnBoarding,
+        initialElement = NavTarget.EmailSelectAccountProvider,
         savedStateMap = buildContext.savedStateMap,
     ),
     buildContext = buildContext,
@@ -121,6 +122,9 @@ class LoginFlowNode(
 
         @Parcelize
         data object SearchAccountProvider : NavTarget
+
+        @Parcelize
+        data object EmailSelectAccountProvider : NavTarget
 
         @Parcelize
         data object LoginPassword : NavTarget
@@ -256,6 +260,23 @@ class LoginFlowNode(
                 }
 
                 createNode<SearchAccountProviderNode>(buildContext, plugins = listOf(callback))
+            }
+            NavTarget.EmailSelectAccountProvider -> {
+                val callback = object : EmailSelectAccountProviderNode.Callback {
+                    override fun navigateToOidc(oidcDetails: OidcDetails) {
+                        navigateToMas(oidcDetails)
+                    }
+
+                    override fun navigateToCreateAccount(url: String) {
+                        backstack.push(NavTarget.CreateAccount(url))
+                    }
+
+                    override fun navigateToLoginPassword() {
+                        backstack.push(NavTarget.LoginPassword)
+                    }
+                }
+
+                createNode<EmailSelectAccountProviderNode>(buildContext, plugins = listOf(callback))
             }
             NavTarget.LoginPassword -> {
                 createNode<LoginPasswordNode>(buildContext)

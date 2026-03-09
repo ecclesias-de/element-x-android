@@ -97,4 +97,11 @@ Try signing in manually, or scan the QR code with another device."</string>
   <string name="screen_server_confirmation_title_login">"You’re about to sign in to %1$s"</string>
   <string name="screen_server_confirmation_title_picker_mode">"Choose account provider"</string>
   <string name="screen_server_confirmation_title_register">"You’re about to create an account on %1$s"</string>
+  <string name="common_email">Email</string>
+  <string name="screen_email_select_account_provider_exception_unknown">Failed to discover matrix server by email</string>
+  <string name="screen_email_select_account_provider_exception_email_invalid">Failed to discover matrix server by email: Email invalid</string>
+  <string name="screen_email_select_account_provider_exception_request_failed">Failed to discover matrix server by email: No matrix server configured for email. (Request failed)</string>
+  <string name="screen_email_select_account_provider_exception_request_not_successful">Failed to discover matrix server by email: No matrix server configured for email. (Request not successful)</string>
+  <string name="screen_email_select_account_provider_exception_decoding_well_known_failed">Failed to discover matrix server by email: No matrix server configured for email. (Decoding well-known failed)</string>
+  <string name="screen_email_select_account_provider_exception_base_url_not_configured">Failed to discover matrix server by email: No matrix server configured for email. (BaseUrl not configured)</string>
 </resources>
