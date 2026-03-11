@@ -1,3 +1,13 @@
+# ecclesias.Chat
+ecclesias is a fork of element x to include our own integration features, and app config.
+
+## Build
+1. Run all unit tests: `make test`
+2. create tag and check it out. The the tag should follow this format: `<element x tag>-0ecclesias<version counter>[-rc<release candidate counter>]` (each upload to google needs a new version counter. rc dose not change the version code. google requires the version code to change for every version)
+3. build and sing app `make build`. The bundle will be at `app/build/outputs/app-gplay-release-signed.aab`. For signing to succeed you need to have sops setup, to decrypt the keys.
+4. upload bundle to google play
+
+# Original Element X README
 [![Latest build](https://github.com/element-hq/element-x-android/actions/workflows/build.yml/badge.svg?query=branch%3Adevelop)](https://github.com/element-hq/element-x-android/actions/workflows/build.yml?query=branch%3Adevelop)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=element-x-android&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=element-x-android)
 [![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=element-x-android&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=element-x-android)
