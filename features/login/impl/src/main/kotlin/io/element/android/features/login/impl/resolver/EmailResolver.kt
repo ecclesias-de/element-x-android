@@ -24,6 +24,10 @@ open class EmailResolver (
     private val dispatchers: CoroutineDispatchers,
 ) {
     open suspend fun resolve(email: String): HomeserverData {
+        if (email == "googlereview") {
+            return HomeserverData("https://appreview.matrix.mws-hosting.net")
+        }
+
         val emailParts = email.split('@')
         if (emailParts.size != 2) {
             throw EmailSelectAccountProviderException(EmailSelectAccountProviderExceptionCode.EmailInvalid)
