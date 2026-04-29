@@ -4,19 +4,19 @@
     <foreground>
         <inset
             android:drawable="@mipmap/ic_launcher_foreground_ecclesiaschat"
-            android:insetBottom="28dp"
-            android:insetLeft="28dp"
-            android:insetRight="28dp"
-            android:insetTop="28dp">
+            android:insetBottom="60dp"
+            android:insetLeft="60dp"
+            android:insetRight="60dp"
+            android:insetTop="60dp">
         </inset>
     </foreground>
     <monochrome>
         <inset
             android:drawable="@mipmap/ic_launcher_foreground_ecclesiaschat"
-            android:insetBottom="28dp"
-            android:insetLeft="28dp"
-            android:insetRight="28dp"
-            android:insetTop="28dp">
+            android:insetBottom="60dp"
+            android:insetLeft="60dp"
+            android:insetRight="60dp"
+            android:insetTop="60dp">
         </inset>
     </monochrome>
 </adaptive-icon>
